@@ -2,9 +2,9 @@
 
 Compare Pa11y CI reports by individual issue rather than a total error count. An accessibility improvement must not hide another regression.
 
-[Full source ZIP](af-a11y-diff.zip) · [SHA-256](SHA256SUMS) · [Русский](README.ru.md) · [For AI coding assistants](AI-START.md)
+[Install / verify](INSTALL.md) · [Full source ZIP](https://github.com/fomichovgg-netizen/af-a11y-diff/blob/main/af-a11y-diff.zip) · [SHA-256](https://github.com/fomichovgg-netizen/af-a11y-diff/blob/main/SHA256SUMS) · [Русский](README.ru.md) · [For AI coding assistants](AI-START.md)
 
-Download and extract the [full source ZIP](af-a11y-diff.zip) before running the examples and tests. The main CLI source is also available on GitHub.
+Clone the repository or download and extract the complete ZIP. Both contain the same CLI, synthetic [examples](examples/) and [tests](tests/). No installation is required once you have the files.
 
 ### Example
 
@@ -13,14 +13,18 @@ Both synthetic reports have exactly one error. The logo's missing alt text is fi
 ![Synthetic comparison: 1 visible issue before and after. The header-logo record disappears and a footer-icon issue appears; exit 1 requires review.](issue-diff.svg)
 
 ~~~sh
-python3 a11y_diff.py examples/before.json examples/after.json
+python3 -B a11y_diff.py examples/before.json examples/after.json
 ~~~
+
+The first three lines are:
 
 ~~~
 Compared 1 page(s); visible issues 1 -> 1.
 New: 1 | Fixed: 1 | Unchanged: 0 | Possible moves: 0
 Duplicate groups: 0 | Uncompared pages: 0
 ~~~
+
+The synthetic fixture returns **exit code 1**, as expected.
 
 Python 3.10+ recommended. No third-party Python packages, network access, account or API key. Tested on Python 3.12. This is a standalone report reader, not another scanner.
 

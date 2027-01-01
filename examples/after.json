@@ -1,0 +1,16 @@
+{
+  "total": 1,
+  "passes": 0,
+  "errors": 1,
+  "results": {
+    "https://example.test/": [
+      {
+        "type": "error",
+        "code": "WCAG2AA.Principle1.Guideline1_1.1_1_1.H37",
+        "selector": "img.footer-icon",
+        "context": "<img class=\"footer-icon\" src=\"help.svg\">",
+        "message": "Image needs a text alternative."
+      }
+    ]
+  }
+}
